@@ -44,7 +44,7 @@ vim.opt.showtabline = 0
 vim.opt.foldcolumn = "0"
 vim.opt.cursorcolumn = false
 
--- these two were required to fix the cursor line not correctly showing issue
+-- These two were required to fix the cursor line not correctly showing issue
 vim.opt.cursorline = true
 vim.opt.cursorlineopt = "both"
 

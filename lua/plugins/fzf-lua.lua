@@ -11,6 +11,10 @@ return {
 					["ctrl-q"] = "accept",
 				},
 			},
+			files = {
+				hidden = false,
+				no_ignore = true,
+			},
 		},
 		keys = {
 			{ "<leader>ff", "<cmd>FzfLua files<CR>", "n", desc = "find files" },

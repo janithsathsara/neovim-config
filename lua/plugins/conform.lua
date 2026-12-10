@@ -26,8 +26,8 @@ return {
 				rust = { "rustfmt" },
 				svelte = { "oxfmt" },
 				toml = { "taplo" },
-				typescript = { "prettierd" },
-				typescriptreact = { "prettierd" },
+				typescript = { "oxfmt" },
+				typescriptreact = { "oxfmt" },
 				typst = { "typstyle" },
 				xml = { "xmllint" },
 			},
@@ -59,11 +59,11 @@ return {
 						"{IndentWidth: 4, TabWidth: 4, UseTab: Always, ColumnLimit: 80, BreakAfterOpenBracketBracedList: true, BreakBeforeCloseBracketBracedList: true, BinPackArguments: false, BinPackParameters: false, Cpp11BracedListStyle: false}",
 					},
 				},
-				prettierd = {
-					prepend_args = {
-						"--tab-width=4", -- Set tab width to 2 spaces
-					},
-				},
+				-- prettierd = {
+				-- 	prepend_args = {
+				-- 		"--tab-width=4", -- Set tab width to 2 spaces
+				-- 	},
+				-- },
 				oxfmt = {
 					args = {
 						"-c",
