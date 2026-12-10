@@ -1,4 +1,4 @@
-return {} --NOTE: not required
+return {}
 -- return {
 -- 	"folke/flash.nvim",
 -- 	lazy = true,
@@ -46,7 +46,7 @@ return {} --NOTE: not required
 --         -- Toggle flash during searches
 --         -- Example: In command mode (/) press Ctrl-s to
 --         -- toggle flash highlights while searching
---         --NOTE: No need to toggle, added at opts above
+--         -- No need to toggle, added at opts above
 --         -- { "<C-o>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle Flash Search" },
 --     },
 -- }

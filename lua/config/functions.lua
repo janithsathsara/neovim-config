@@ -1,4 +1,4 @@
---NOTE: zen mode
+-- zen mode
 
 local isZenModeOn = false
 
@@ -15,7 +15,7 @@ end
 
 vim.keymap.set("n", "<leader>uz", toggleZenMode, { desc = "Toggle zen Mode" })
 
---NOTE:Auto fold for a filetype
+--Auto fold for a filetype
 -- vim.api.nvim_create_autocmd("FileType",{
 --     pattern = "markdown",
 --     callback = function ()
@@ -23,7 +23,7 @@ vim.keymap.set("n", "<leader>uz", toggleZenMode, { desc = "Toggle zen Mode" })
 --     end,
 -- })
 
---NOTE:commenting
+--commenting
 -- function toggleComment()
 -- 	local mode = vim.api.nvim_get_mode().mode
 -- 	if mode == "n" then
@@ -54,6 +54,5 @@ vim.keymap.set("n", "<leader>uz", toggleZenMode, { desc = "Toggle zen Mode" })
 --   desc = "Toggle comment",
 -- }
 
---NOTE:vim
 -- vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 -- vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")

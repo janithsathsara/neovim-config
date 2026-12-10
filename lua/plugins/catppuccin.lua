@@ -47,7 +47,6 @@ return {
 		-- 		style = "night",
 		-- 		transparent = false,
 		-- 		on_highlights = function(hl, colors)
-		-- 			--NOTE: line number colors
 		-- 			hl.LineNr = { fg = "#cdd6f4" } -- Bright yellow
 		-- 			hl.CursorLineNr = { fg = colors.orange } -- Use theme's orange
 		-- 			hl.LineNrAbove = { fg = "#cdd6f4" } -- Blue for lines above cursor

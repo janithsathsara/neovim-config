@@ -16,10 +16,8 @@ end, { noremap = true, silent = true, expr = true, desc = "delete rightside in i
 vim.keymap.set("x", "p", [["_dP]], { desc = "Paste over selection without losing yanked text" })
 vim.keymap.set({ "n", "v" }, "<M-d>", [["_d]], { desc = "Delete without yanking" })
 
---NOTE:packages
 vim.keymap.set("n", "<leader>pl", "<Cmd>Lazy<CR>")
 vim.keymap.set("n", "<leader>pm", "<Cmd>Mason<CR>")
-vim.keymap.set("n", "<leader>pt", "<Cmd>TSManager<CR>")
 
 -- vim.keymap.set("n", "<C-V>", [["+p]], { desc = "copy from os clipboard" })
 vim.keymap.set("n", "G", "Gzz", { desc = "Move to the bottom of the page" })
@@ -35,8 +33,10 @@ vim.keymap.set("n", "<leader>lg", vim.lsp.buf.format, { desc = "LSP format" })
 vim.keymap.set("v", ">", ">gv", { desc = "Intend right" })
 vim.keymap.set("v", "<", "<gv", { desc = "Indent left" })
 
+vim.keymap.set("n", "<M-d>", "<cmd>Multi<cr>", { desc = "Place a cursor in next occurrence" })
+vim.keymap.set("n", "<M-s>", "<cmd>MultiR<cr>", { desc = "Place a cursor in next occurrence" })
+
 --close all buffers remap
---TODO: does not work correctly. The dashboard draws over everthing and when files are opened again, they cannot be seen.
 vim.keymap.set("n", "<leader>C", "<Cmd>bufdo bdelete<CR><Cmd>Alpha<CR>", { desc = "close all buffers" })
 
 --Close current Buffer remap and go to header file
@@ -59,8 +59,6 @@ vim.keymap.set("n", "<leader>sz", "<Cmd>cwindow<CR>", { desc = "Open quickfix li
 -- vim.keymap.set("s", "S", "S", { silent = true }) --Fix: s not working in select mode
 -- vim.keymap.set("s", "K", "K", { silent = true }) --Fix: Map back the KJ motions to normal in select mode
 -- vim.keymap.set("s", "J", "J", { silent = true }) --Fix: Map back the KJ motions to normal in select mode
-
---INFO: user command
 
 vim.api.nvim_create_user_command("Cl", function()
 	vim.cmd("normal! zz")

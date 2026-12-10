@@ -27,7 +27,7 @@ vim.opt.fileformats = { "unix", "dos" }
 vim.opt.fillchars = { eob = " " } -- character that appears after line ending
 vim.opt.list = true
 vim.opt.listchars = "tab: ,space:·,trail:•,extends:⟩,precedes:⟨"
-							
+
 vim.opt.hlsearch = true
 vim.opt.incsearch = true
 vim.opt.winborder = "single"
@@ -48,7 +48,7 @@ vim.opt.cursorcolumn = false
 vim.opt.cursorline = true
 vim.opt.cursorlineopt = "both"
 
---NOTE: folding
+-- Folding
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 99
@@ -154,3 +154,15 @@ vim.api.nvim_create_user_command("Scratch", function()
 	vim.bo.swapfile = false
 	vim.notify("Scratch Buffer", vim.log.levels.INFO)
 end, {})
+
+vim.api.nvim_create_user_command("Multi", function()
+	vim.cmd("normal!Q")
+	vim.cmd("normal!*")
+	vim.cmd("nohlsearch")
+end)
+
+vim.api.nvim_create_user_command("MultiR", function()
+	vim.cmd("normal!Q")
+	vim.cmd("normal!#")
+	vim.cmd("nohlsearch")
+end)
