@@ -53,7 +53,7 @@ return {
 			},
 
 			appearance = {
-				use_nvim_cmp_as_default = true,
+				use_nvim_cmp_as_default = false,
 				nerd_font_variant = "mono",
 			},
 			snippets = { preset = "luasnip" },
@@ -106,11 +106,44 @@ return {
 					auto_show = true,
 					max_height = 20,
 					border = "rounded",
-					draw = { gap = 2, columns = { { "label", "label_description", gap = 2 }, { "kind_icon", "source_name", gap = 2 } } },
+					draw = {
+						gap = 2,
+						columns = { { "label", "label_description", gap = 2 }, { "kind_icon", "source_name", gap = 2 } },
+						components = {
+							-- customize the drawing of kind icons
+							kind_icon = {
+								text = function(ctx)
+									-- default kind icon
+									local icon = ctx.kind_icon
+									-- if LSP source, check for color derived from documentation
+									if ctx.item.source_name == "LSP" then
+										local color_item = require("nvim-highlight-colors").format(ctx.item.documentation, { kind = ctx.kind })
+										if color_item and color_item.abbr ~= "" then
+											icon = color_item.abbr
+										end
+									end
+									return icon .. ctx.icon_gap
+								end,
+								highlight = function(ctx)
+									-- default highlight group
+									local highlight = "BlinkCmpKind" .. ctx.kind
+									-- if LSP source, check for color derived from documentation
+									if ctx.item.source_name == "LSP" then
+										local color_item = require("nvim-highlight-colors").format(ctx.item.documentation, { kind = ctx.kind })
+										if color_item and color_item.abbr_hl_group then
+											highlight = color_item.abbr_hl_group
+										end
+									end
+									return highlight
+								end,
+							},
+						},
+					},
 				},
 				ghost_text = { enabled = true },
 				documentation = { auto_show = true, window = { border = "rounded" } },
 			},
+
 			signature = {
 				enabled = true,
 				window = {
