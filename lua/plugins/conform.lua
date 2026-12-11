@@ -67,7 +67,8 @@ return {
 				oxfmt = {
 					args = {
 						"-c",
-						"/home/blackpearl/.config/nvim/lua/config/.oxfmtrc.jsonc",
+						-- "/home/blackpearl/.config/nvim/lua/config/.oxfmtrc.jsonc",
+						"C:/Users/LIVEROOM/AppData/Local/nvim/lua/config/.oxfmtrc.jsonc",
 						"--stdin-filepath",
 						"$FILENAME",
 					},
