@@ -36,7 +36,11 @@ return {
 		-- Change the Diagnostic symbols in the sign column (gutter)
 		local signs = { Error = " ", Warn = " ", Hint = "󰠠 ", Info = " " }
 		vim.diagnostic.config({
-			jump = { float = true },
+			jump = {
+				on_jump = function(_, bufnr)
+					vim.diagnostic.open_float({ bufnr = bufnr })
+				end,
+			},
 			virtual_text = true,
 			signs = {
 				text = {
@@ -232,10 +236,7 @@ return {
 
 		function EnableHarper()
 			if isHarperEnabled then
-				local harper_clients = vim.lsp.get_clients({ name = "harper_ls" })
-				for _, harper_client in ipairs(harper_clients) do
-					vim.lsp.stop_client(harper_client.id)
-				end
+				vim.lsp.enable("harper_ls", false)
 				isHarperEnabled = false
 				print("harper disabled")
 			else
