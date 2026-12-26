@@ -138,6 +138,10 @@ return {
 		vim.lsp.config("csharp_ls", {})
 		vim.lsp.enable("csharp_ls")
 
+		--CMAKE
+		vim.lsp.config("cmake", {})
+		vim.lsp.enable("cmake")
+
 		-- CSS
 		vim.lsp.config("cssls", {
 			settings = {

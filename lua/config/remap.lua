@@ -49,6 +49,9 @@ vim.keymap.set("n", "<leader>sn", "<Cmd>cnext<CR>", { desc = "Next quickfix item
 vim.keymap.set("n", "<leader>sp", "<Cmd>cprevious<CR>", { desc = "Previous quickfix item" })
 vim.keymap.set("n", "<leader>sz", "<Cmd>cwindow<CR>", { desc = "Open quickfix list in window" })
 
+--Undo tree
+vim.keymap.set("n", "<leader>t", "<cmd>Undotree<cr>", { desc = "Undo tree" })
+
 --unmap keys
 -- vim.keymap.set('n', 'x', '<Nop>', { silent = true })
 -- vim.keymap.set('v', 'x', '<Nop>', { silent = true })

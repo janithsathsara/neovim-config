@@ -73,6 +73,10 @@ vim.opt.cmdheight = 1
 vim.opt.spell = false
 vim.opt.spelllang = "en_us"
 
+--netrw
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "text", "markdown", "typst" },
 	callback = function()
@@ -83,7 +87,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("TextYankPost", {
 	pattern = "*",
 	callback = function()
-		vim.hl.on_yank({ higroup = "IncSearch", timeout = 200 })
+		vim.hl.hl_op({ higroup = "IncSearch", timeout = 200 })
 	end,
 })
 
@@ -165,4 +169,8 @@ vim.api.nvim_create_user_command("MultiR", function()
 	vim.cmd("normal!Q")
 	vim.cmd("normal!#")
 	vim.cmd("nohlsearch")
+end)
+--undotree
+vim.schedule(function()
+	vim.cmd("packadd nvim.undotree")
 end)

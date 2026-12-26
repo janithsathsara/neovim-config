@@ -2,7 +2,7 @@
 
 local isZenModeOn = false
 
-function toggleZenMode()
+local function toggleZenMode()
 	if isZenModeOn then
 		vim.opt.laststatus = 2
 		vim.opt.signcolumn = "yes"

@@ -78,7 +78,7 @@ return {
 					stdin = true,
 				},
 			},
-			format_on_save = function(bufnr)
+			format_on_save = function()
 				if vim.g.disable_auto_format then
 					return nil
 				end
